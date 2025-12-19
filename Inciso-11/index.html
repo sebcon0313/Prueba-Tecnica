@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.0/mdb.min.css" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    
+</head>
+<body>
+    <div class="d-flex vh-100 align-items-center justify-content-center">
+        <div class="card p-4" style="width:100%; max-width:420px;">
+            <form id="loginForm" novalidate>
+                <div data-mdb-input-init class="form-outline mb-4">
+                    <input type="email" id="usuario" class="form-control" required />
+                    <label class="form-label" for="usuario">Nombre de Usuario</label>
+                </div>
+
+                <div data-mdb-input-init class="form-outline mb-4">
+                    <input type="password" id="clave" class="form-control" required />
+                    <label class="form-label" for="clave">Contraseña</label>
+                </div>
+
+                <button type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block mb-4">Validar campos</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.0/mdb.min.js"></script>
+
+    <script>
+      const form = document.getElementById('loginForm');
+      form.addEventListener('submit', function(e) {
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          form.reportValidity(); 
+          alert('Por favor completa todos los campos requeridos.');
+        }
+      });
+    </script>
+</body>
+</html>
